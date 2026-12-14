@@ -51,5 +51,7 @@ jobs:
             docker-compose.yml
 
       - name: Publish npm
+        # The npm packages belong to the upstream project; forks skip this.
+        if: github.repository == 'korotovsky/slack-mcp-server'
         run:
           make npm-publish
