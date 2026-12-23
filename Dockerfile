@@ -32,7 +32,10 @@ CMD ["--transport", "sse"]
 
 FROM alpine:3.24 AS production
 
-RUN apk add --no-cache ca-certificates net-tools curl
+# The base image can ship older packages than the Alpine repo has (e.g. OpenSSL),
+# and "apk add" does not upgrade what is already installed.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache ca-certificates net-tools curl
 
 COPY --from=build /go/bin/mcp-server /usr/local/bin/mcp-server
 
